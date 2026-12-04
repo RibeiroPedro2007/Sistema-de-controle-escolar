@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de professor - Controle Escolar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="bar"><a class="brand" href="index.html">Controle Escolar</a></header>
+<main class="wrap">
+  <h1>Cadastrar professor</h1>
+  <p class="sub">Preencha os dados do novo professor.</p>
+  <form class="card" action="cadastrar_professor.php" method="post">
+    <div class="grid">
+      <label class="full">Nome completo<input type="text" name="nome" required></label>
+      <label>E-mail<input type="email" name="email" required></label>
+      <label>Telefone<input type="tel" name="telefone" placeholder="(11) 90000-0000" required></label>
+      <label>Disciplina<input type="text" name="disciplina" required></label>
+      <label>Titulação
+        <select name="titulacao" required>
+          <option value="">Selecione</option>
+          <option>Graduação</option><option>Especialização</option><option>Mestrado</option><option>Doutorado</option>
+        </select>
+      </label>
+      <label class="full">Cidade<input type="text" name="cidade" required></label>
+    </div>
+    <div class="acoes">
+      <button class="btn" type="submit" name="salvar">Salvar professor</button>
+      <a class="btn claro" href="index.html">Cancelar</a>
+    </div>
+  </form>
+</main></body></html>

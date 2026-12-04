@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastrar aluno - Controle Escolar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="bar"><a class="brand" href="index.html">Controle Escolar</a></header>
+<main class="wrap">
+  <h1>Cadastrar aluno</h1>
+  <p class="sub">Preencha os dados do novo aluno.</p>
+  <form class="card" action="cadastrar.php" method="post">
+    <div class="grid">
+      <label class="full">Nome completo<input type="text" name="nome" id="nome" required></label>
+      <label>Idade<input type="number" name="idade" id="idade" min="1" max="120" required></label>
+      <label>Cidade<input type="text" name="cidade" id="cidade" required></label>
+      <label class="full">E-mail<input type="email" name="email" id="email" required></label>
+    </div>
+    <div class="acoes">
+      <button class="btn" type="submit" name="salvar" id="salvar">Salvar aluno</button>
+      <a class="btn claro" href="index.html">Cancelar</a>
+    </div>
+  </form>
+</main></body></html>

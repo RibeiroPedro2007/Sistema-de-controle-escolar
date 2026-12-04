@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle Escolar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233f; --ink-2:#24365f; --paper:#f2f4f9; --card:#ffffff; --line:#dde2ee; --muted:#5b6785;
+  --amber:#f0a92e; --teal:#1d7f84; --red:#c0392b;
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;display:flex;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid rgba(240,169,46,.7);outline-offset:2px;border-radius:8px}
+
+/* Menu lateral */
+.side{width:264px;flex:none;background:var(--ink);color:#e8ecf7;padding:28px 22px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--amber);display:grid;place-items:center;color:var(--ink)}
+.brand b{font-family:var(--display);font-size:1.2rem;line-height:1.1;display:block;color:#fff}
+.brand span{font-size:.82rem;color:#aab5d3}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;text-decoration:none;font-weight:500;color:#cbd3ea;transition:background .2s,color .2s}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a.ativo{background:rgba(240,169,46,.16);color:#fff;box-shadow:inset 3px 0 0 var(--amber)}
+.nav svg{width:20px;height:20px}
+.side-foot{margin-top:auto;font-size:.85rem;color:#93a0c4;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+.side-foot strong{display:block;color:#fff;font-weight:600}
+
+/* Conteúdo */
+.main{flex:1;min-width:0;padding:44px clamp(20px,4vw,56px) 56px;max-width:1180px}
+.top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.lead{margin:0;color:var(--muted);font-size:1.05rem;max-width:46ch}
+.search{position:relative;width:min(100%,320px)}
+.search input{width:100%;padding:13px 44px 13px 44px;border:1px solid #c6cde0;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.search input:focus{outline:3px solid rgba(240,169,46,.55);border-color:var(--amber)}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:19px;height:19px;color:var(--muted)}
+.search kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:600 .78rem var(--body);border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--muted);background:#f6f7fb}
+
+/* Painéis */
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(22,35,63,.55);animation:entra .6s cubic-bezier(.2,.7,.2,1) both}
+.panel:nth-child(2){animation-delay:.12s}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panel-head{padding:26px 28px 24px;color:#fff;position:relative}
+.panel.alunos .panel-head{background:var(--ink)}
+.panel.professores .panel-head{background:var(--teal)}
+.panel-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--amber)}
+.panel-head h2{font-family:var(--display);font-size:1.7rem;margin:0 0 4px}
+.panel-head p{margin:0;opacity:.85;font-size:.97rem}
+.panel-head svg{position:absolute;right:22px;top:22px;width:46px;height:46px;opacity:.22}
+.rows{list-style:none;margin:0;padding:10px}
+.row{display:grid;grid-template-columns:44px 1fr 20px;gap:14px;align-items:center;padding:13px 14px;border-radius:12px;text-decoration:none;transition:background .2s}
+.row:hover{background:#f3f5fb}
+.row:hover .chev{translate:4px 0;color:var(--ink)}
+.row.perigo:hover{background:#fcefed}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.ico svg{width:22px;height:22px}
+.t-cad{background:#dff1ef;color:#176468}
+.t-con{background:#e2e8fb;color:#2c4aa8}
+.t-alt{background:#fdf0d4;color:#8a5a00}
+.t-exc{background:#fbe4e1;color:#a6291d}
+.row b{display:block;font-weight:700}
+.row small{color:var(--muted);font-size:.88rem}
+.chev{width:18px;height:18px;color:#a2abc6;transition:translate .2s,color .2s}
+.vazio{display:none;padding:34px;text-align:center;color:var(--muted);border:1px dashed #c6cde0;border-radius:16px;background:#fff}
+.vazio.on{display:block}
+footer{margin-top:40px;color:var(--muted);font-size:.88rem}
+
+@media(max-width:860px){
+  body{display:block}
+  .side{position:static;width:auto;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px;padding:16px 20px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .side-foot{display:none}
+  .main{padding-top:30px}
+  .panels{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.5-6.5 8-6.5 1.2 0 2.3.2 3.3.5M19 14v6M16 17h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L17 4l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 9h6M7 12h9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+</svg>
+
+<aside class="side">
+  <a class="brand" href="index.html" aria-label="Controle Escolar, início">
+    <div class="brand-mark"><svg width="24" height="24"><use href="#i-cap"/></svg></div>
+    <div><b>Controle Escolar</b><span>Secretaria</span></div>
+  </a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#inicio" class="ativo"><svg><use href="#i-home"/></svg>Início</a>
+    <a href="#alunos"><svg><use href="#i-cap"/></svg>Alunos</a>
+    <a href="#professores"><svg><use href="#i-board"/></svg>Professores</a>
+  </nav>
+  <div class="side-foot"><strong id="data">&nbsp;</strong>Ambiente local</div>
+</aside>
+
+<main class="main" id="inicio">
+  <header class="top">
+    <div>
+      <h1 id="saudacao">Olá!</h1>
+      <p class="lead">Cadastre, consulte, altere e exclua os registros de alunos e professores da escola.</p>
+    </div>
+    <div class="search">
+      <svg><use href="#i-search"/></svg>
+      <input id="busca" type="search" placeholder="Buscar operação" aria-label="Buscar operação" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+  </header>
+
+  <div class="panels">
+    <section class="panel alunos" id="alunos" aria-labelledby="h-alunos">
+      <div class="panel-head">
+        <svg><use href="#i-cap"/></svg>
+        <h2 id="h-alunos">Alunos</h2>
+        <p>Registros de matrícula e dados pessoais.</p>
+      </div>
+      <ul class="rows">
+        <li><a class="row" href="cadastro.html"><span class="ico t-cad"><svg><use href="#i-plus"/></svg></span><span><b>Cadastrar aluno</b><small>Adicionar um novo aluno</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row" href="consultar_id.html"><span class="ico t-con"><svg><use href="#i-search"/></svg></span><span><b>Consultar por ID</b><small>Localizar pelo número do aluno</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row" href="consultar_nome.html"><span class="ico t-con"><svg><use href="#i-search"/></svg></span><span><b>Consultar por nome</b><small>Buscar por nome ou parte dele</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row" href="alterar.php"><span class="ico t-alt"><svg><use href="#i-pencil"/></svg></span><span><b>Alterar dados</b><small>Corrigir ou atualizar informações</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row perigo" href="excluir.html"><span class="ico t-exc"><svg><use href="#i-trash"/></svg></span><span><b>Excluir aluno</b><small>Remover um registro permanentemente</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="panel professores" id="professores" aria-labelledby="h-prof">
+      <div class="panel-head">
+        <svg><use href="#i-board"/></svg>
+        <h2 id="h-prof">Professores</h2>
+        <p>Corpo docente, disciplinas e titulação.</p>
+      </div>
+      <ul class="rows">
+        <li><a class="row" href="cadastro_professor.html"><span class="ico t-cad"><svg><use href="#i-plus"/></svg></span><span><b>Cadastrar professor</b><small>Adicionar um novo professor</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row" href="consultar_professor_id.html"><span class="ico t-con"><svg><use href="#i-search"/></svg></span><span><b>Consultar por ID</b><small>Localizar pelo número do professor</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row" href="consultar_professor_nome.html"><span class="ico t-con"><svg><use href="#i-search"/></svg></span><span><b>Consultar por nome</b><small>Buscar por nome ou listar todos</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row" href="alterar_professor.php"><span class="ico t-alt"><svg><use href="#i-pencil"/></svg></span><span><b>Alterar dados</b><small>Corrigir ou atualizar informações</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+        <li><a class="row perigo" href="excluir_professor.html"><span class="ico t-exc"><svg><use href="#i-trash"/></svg></span><span><b>Excluir professor</b><small>Remover um registro permanentemente</small></span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="vazio" id="vazio">Nenhuma operação encontrada. Tente "cadastrar", "consultar" ou "excluir".</p>
+  <footer>Sistema de Controle Escolar</footer>
+</main>
+
+<script>
+(function () {
+  // Saudação e data
+  var agora = new Date(), h = agora.getHours();
+  var saud = h < 12 ? "Bom dia" : (h < 18 ? "Boa tarde" : "Boa noite");
+  document.getElementById("saudacao").textContent = saud + "!";
+  var data = agora.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  document.getElementById("data").textContent = data.charAt(0).toUpperCase() + data.slice(1);
+
+  // Busca de operações
+  var busca = document.getElementById("busca");
+  var linhas = Array.prototype.slice.call(document.querySelectorAll(".row"));
+  var paineis = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var vazio = document.getElementById("vazio");
+
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+  busca.addEventListener("input", function () {
+    var q = norm(busca.value.trim());
+    linhas.forEach(function (l) {
+      var painel = l.closest(".panel").querySelector("h2").textContent;
+      l.parentElement.style.display = norm(l.textContent + " " + painel).indexOf(q) > -1 ? "" : "none";
+    });
+    var visiveis = 0;
+    paineis.forEach(function (p) {
+      var tem = p.querySelectorAll("li:not([style*='none'])").length > 0;
+      p.style.display = tem ? "" : "none";
+      if (tem) visiveis++;
+    });
+    vazio.classList.toggle("on", visiveis === 0);
+  });
+
+  // Atalho: "/" foca a busca
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== busca) { e.preventDefault(); busca.focus(); }
+    if (e.key === "Escape") { busca.value = ""; busca.dispatchEvent(new Event("input")); busca.blur(); }
+  });
+
+  // Destaque do menu lateral conforme a rolagem
+  var links = document.querySelectorAll(".nav a");
+  var alvos = ["inicio", "alunos", "professores"].map(function (id) { return document.getElementById(id); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle("ativo", a.getAttribute("href") === "#" + en.target.id); });
+        }
+      });
+    }, { rootMargin: "-30% 0px -55% 0px" });
+    alvos.forEach(function (t) { io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>

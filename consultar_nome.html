@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultar aluno por nome - Controle Escolar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="bar"><a class="brand" href="index.html">Controle Escolar</a></header>
+<main class="wrap">
+  <h1>Consultar aluno por nome</h1>
+  <p class="sub">Digite o nome ou parte dele. Deixe em branco para listar todos os alunos.</p>
+  <form class="card" action="consultar_nome.php" method="post">
+    <label>Nome do aluno<input type="text" name="nome" id="nome"></label>
+    <div class="acoes">
+      <button class="btn" type="submit" name="consultar" id="consultar">Consultar</button>
+      <a class="btn claro" href="index.html">Cancelar</a>
+    </div>
+  </form>
+</main></body></html>
